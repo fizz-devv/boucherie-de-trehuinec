@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { Phone } from "lucide-react";
 import {
@@ -19,7 +20,7 @@ export const metadata: Metadata = {
 
 export default function BoucherieTraiteurPage() {
   return (
-    <div className="mx-auto max-w-6xl px-5 py-12 sm:px-8 md:py-16">
+    <div className="mx-auto max-w-6xl px-5 py-10 sm:px-8 md:py-16">
       <header className="max-w-2xl border-b border-line pb-8">
         <p className="text-xs font-medium uppercase tracking-[0.22em] text-bordeaux">
           Nos rayons &amp; préparations
@@ -35,8 +36,8 @@ export default function BoucherieTraiteurPage() {
 
       {/* Bloc 1 : Boucherie */}
       <section className="border-b border-line py-12">
-        <div className="grid gap-8 md:grid-cols-12">
-          <div className="md:col-span-4">
+        <div className="grid items-start gap-8 md:grid-cols-12 md:gap-10">
+          <div className="md:col-span-5">
             <p className="text-xs uppercase tracking-[0.2em] text-bordeaux">
               01
             </p>
@@ -46,8 +47,17 @@ export default function BoucherieTraiteurPage() {
             <p className="mt-2 text-sm leading-relaxed text-ink/70">
               Conseils de découpe et de cuisson directement au comptoir.
             </p>
+            <div className="mt-5 overflow-hidden border border-line bg-ink">
+              <Image
+                src="/images/decoupe-boeuf.jpg"
+                alt="Découpe artisanale d'une pièce de bœuf sur billot en bois"
+                width={940}
+                height={788}
+                className="aspect-[5/4] w-full object-cover"
+              />
+            </div>
           </div>
-          <ul className="divide-y divide-line md:col-span-8">
+          <ul className="divide-y divide-line md:col-span-7 md:pt-7">
             {BUTCHERY_ITEMS.map((item) => (
               <li
                 key={item.title}
@@ -70,8 +80,8 @@ export default function BoucherieTraiteurPage() {
 
       {/* Bloc 2 : Charcuterie & Rôtisserie */}
       <section className="border-b border-line py-12">
-        <div className="grid gap-8 md:grid-cols-12">
-          <div className="md:col-span-4">
+        <div className="grid items-start gap-8 md:grid-cols-12 md:gap-10">
+          <div className="md:col-span-5">
             <p className="text-xs uppercase tracking-[0.2em] text-bordeaux">
               02
             </p>
@@ -81,8 +91,17 @@ export default function BoucherieTraiteurPage() {
             <p className="mt-2 text-sm leading-relaxed text-ink/70">
               Recettes traditionnelles élaborées dans notre laboratoire.
             </p>
+            <div className="mt-5 overflow-hidden border border-line bg-ink">
+              <Image
+                src="/images/charcuterie-artisanale.jpg"
+                alt="Saucisson sec artisanal tranché sur planche en bois"
+                width={1200}
+                height={798}
+                className="aspect-[5/4] w-full object-cover"
+              />
+            </div>
           </div>
-          <ul className="divide-y divide-line md:col-span-8">
+          <ul className="divide-y divide-line md:col-span-7 md:pt-7">
             {CHARCUTERIE_ITEMS.map((item) => (
               <li
                 key={item.title}
@@ -105,8 +124,8 @@ export default function BoucherieTraiteurPage() {
 
       {/* Bloc 3 : Traiteur */}
       <section className="py-12">
-        <div className="grid gap-8 md:grid-cols-12">
-          <div className="md:col-span-4">
+        <div className="grid items-start gap-8 md:grid-cols-12 md:gap-10">
+          <div className="md:col-span-5">
             <p className="text-xs uppercase tracking-[0.2em] text-bordeaux">
               03
             </p>
@@ -117,8 +136,28 @@ export default function BoucherieTraiteurPage() {
               Pour vos événements familiaux ou professionnels à partir de 10
               personnes.
             </p>
+            <div className="mt-5 grid grid-cols-2 gap-3">
+              <div className="overflow-hidden border border-line bg-ink">
+                <Image
+                  src="/images/traiteur-buffet.jpg"
+                  alt="Plats chauds traiteur présentés pour réception"
+                  width={1200}
+                  height={1800}
+                  className="aspect-[4/5] w-full object-cover"
+                />
+              </div>
+              <div className="overflow-hidden border border-line bg-ink">
+                <Image
+                  src="/images/traiteur-paella.jpg"
+                  alt="Paëlla maison servie pour un événement"
+                  width={1200}
+                  height={2133}
+                  className="aspect-[4/5] w-full object-cover"
+                />
+              </div>
+            </div>
           </div>
-          <div className="md:col-span-8">
+          <div className="md:col-span-7 md:pt-7">
             <ul className="divide-y divide-line">
               {TRAITEUR_ITEMS.map((item) => (
                 <li

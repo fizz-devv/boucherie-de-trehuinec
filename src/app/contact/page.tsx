@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { Clock, ExternalLink, MapPin, Phone } from "lucide-react";
 import { BUSINESS, OPENING_HOURS } from "@/lib/site-data";
 
@@ -13,7 +14,7 @@ export const metadata: Metadata = {
 
 export default function ContactPage() {
   return (
-    <div className="mx-auto max-w-6xl px-5 py-12 sm:px-8 md:py-16">
+    <div className="mx-auto max-w-6xl px-5 py-10 sm:px-8 md:py-16">
       <header className="max-w-2xl border-b border-line pb-8">
         <p className="text-xs font-medium uppercase tracking-[0.22em] text-bordeaux">
           Nous trouver
@@ -22,8 +23,8 @@ export default function ContactPage() {
           Contact &amp; horaires
         </h1>
         <p className="mt-4 text-base leading-relaxed text-ink/75">
-          Au centre commercial Les Trois Soleils à Plescop, avec parking sur
-          place, à dix minutes du centre de Vannes.
+          Au centre commercial Les Trois Soleils à Plescop, parking de{" "}
+          {BUSINESS.parkingSpots} sur place, à dix minutes du centre de Vannes.
         </p>
       </header>
 
@@ -71,14 +72,23 @@ export default function ContactPage() {
                 <dt className="text-xs uppercase tracking-[0.16em] text-leather">
                   Réseaux
                 </dt>
-                <dd className="mt-1">
+                <dd className="mt-1 flex flex-wrap items-center gap-x-5 gap-y-2">
                   <a
                     href={BUSINESS.facebookUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-1.5 text-ink underline underline-offset-4 hover:text-bordeaux"
                   >
-                    <span>Page Facebook Boucherie de Tréhuinec</span>
+                    <span>Page Facebook</span>
+                    <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                  </a>
+                  <a
+                    href={BUSINESS.bouchBreizhUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 text-ink underline underline-offset-4 hover:text-bordeaux"
+                  >
+                    <span>Fiche Bouch&amp;Breizh</span>
                     <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
                   </a>
                 </dd>
@@ -121,7 +131,7 @@ export default function ContactPage() {
                   <span className="font-medium text-ink">{row.day}</span>
                   <span
                     className={
-                      row.closed ? "text-ink/50 italic" : "text-ink/85"
+                      row.closed ? "italic text-ink/50" : "text-ink/85"
                     }
                   >
                     {row.hours}
@@ -133,23 +143,36 @@ export default function ContactPage() {
         </div>
       </section>
 
-      {/* Bloc 2 : Commandes traiteur */}
+      {/* Bloc 2 : La boutique & commandes traiteur */}
       <section className="border-t border-line pt-10">
-        <div className="max-w-2xl">
-          <h2 className="font-serif text-2xl font-semibold text-ink">
-            Commandes &amp; demandes traiteur
-          </h2>
-          <p className="mt-2 text-sm leading-relaxed text-ink/75">
-            Pour réserver une pièce à la découpe ou préparer un repas traiteur
-            (à partir de 10 personnes), appelez directement la boutique au{" "}
-            <a
-              href={BUSINESS.phoneHref}
-              className="font-medium text-bordeaux underline underline-offset-2"
-            >
-              {BUSINESS.phoneDisplay}
-            </a>{" "}
-            ou passez au comptoir aux horaires d&apos;ouverture.
-          </p>
+        <div className="grid items-center gap-8 md:grid-cols-12">
+          <div className="md:col-span-7">
+            <div className="overflow-hidden border border-line bg-ink">
+              <Image
+                src="/images/etal-boutique.jpg"
+                alt="Comptoir de la Boucherie de Tréhuinec à Plescop"
+                width={1600}
+                height={851}
+                className="aspect-[16/9] w-full object-cover object-[50%_46%]"
+              />
+            </div>
+          </div>
+          <div className="md:col-span-5">
+            <h2 className="font-serif text-2xl font-semibold text-ink">
+              Commandes &amp; demandes traiteur
+            </h2>
+            <p className="mt-2.5 text-sm leading-relaxed text-ink/75">
+              Pour réserver une pièce à la découpe ou préparer un repas traiteur
+              (à partir de 10 personnes), appelez directement la boutique au{" "}
+              <a
+                href={BUSINESS.phoneHref}
+                className="font-medium text-bordeaux underline underline-offset-2"
+              >
+                {BUSINESS.phoneDisplay}
+              </a>{" "}
+              ou passez au comptoir aux horaires d&apos;ouverture.
+            </p>
+          </div>
         </div>
       </section>
     </div>

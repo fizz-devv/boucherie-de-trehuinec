@@ -56,10 +56,19 @@ const jsonLd = {
   name: BUSINESS.name,
   legalName: BUSINESS.legalName,
   url: SITE_URL,
-  image: `${SITE_URL}/images/limousin-beef.jpg`,
+  image: [
+    `${SITE_URL}/images/limousin-beef.jpg`,
+    `${SITE_URL}/images/etal-boutique.jpg`,
+    `${SITE_URL}/images/freres-nio.jpg`,
+  ],
   telephone: BUSINESS.phoneSchema,
   foundingDate: BUSINESS.foundedYear,
   servesCuisine: "Boucherie-charcuterie artisanale et traiteur maison",
+  aggregateRating: {
+    "@type": "AggregateRating",
+    ratingValue: BUSINESS.ratingValue,
+    reviewCount: BUSINESS.reviewCount,
+  },
   address: {
     "@type": "PostalAddress",
     streetAddress: `${BUSINESS.addressLine1}, ${BUSINESS.addressLine2}`,
@@ -68,7 +77,7 @@ const jsonLd = {
     addressCountry: "FR",
   },
   hasMap: BUSINESS.googleMapsUrl,
-  sameAs: [BUSINESS.facebookUrl],
+  sameAs: [BUSINESS.facebookUrl, BUSINESS.bouchBreizhUrl],
   openingHoursSpecification: [
     {
       "@type": "OpeningHoursSpecification",

@@ -4,7 +4,7 @@ import { BUSINESS } from "@/lib/site-data";
 export function MobileActionBar() {
   return (
     <div
-      className="fixed inset-x-0 bottom-0 z-50 grid grid-cols-2 border-t border-ink/15 bg-ink text-parchment shadow-lg md:hidden"
+      className="fixed inset-x-0 bottom-0 z-50 grid grid-cols-2 border-t border-ink/15 bg-ink pb-[env(safe-area-inset-bottom)] text-parchment shadow-lg md:hidden"
       role="region"
       aria-label="Actions rapides"
     >

@@ -6,6 +6,12 @@ export const BUSINESS = {
   siret: "793 833 963 00010",
   owners: "Gérald et Ludovic Nio",
   foundedYear: "2006",
+  trainedYear: "1992",
+  takeoverYear: "2013",
+  ratingValue: "4.8",
+  ratingDisplay: "4,8 / 5",
+  reviewCount: "69",
+  parkingSpots: "172 places",
   category: "Boucherie-charcuterie & traiteur",
   addressLine1: "Centre commercial Les Trois Soleils",
   addressLine2: "ZA de Tréhuinec",
@@ -16,9 +22,11 @@ export const BUSINESS = {
   phoneHref: "tel:+33297444600",
   phoneSchema: "+33297444600",
   googleMapsUrl:
-    "https://www.google.com/maps/search/?api=1&query=Centre+commercial+Les+Trois+Soleils+ZA+de+Tr%C3%A9huinec+56890+Plescop",
+    "https://www.google.com/maps/search/?api=1&query=Boucherie+de+Tr%C3%A9huinec+Centre+commercial+Les+Trois+Soleils+ZA+de+Tr%C3%A9huinec+56890+Plescop",
   facebookUrl:
-    "https://www.facebook.com/pg/Boucherie-De-Trehuinec-284595935066716/about/?ref=page_internal",
+    "https://www.facebook.com/pages/category/Grocery-Store/Boucherie-De-Trehuinec-284595935066716/",
+  bouchBreizhUrl:
+    "https://boucherbreizh.fr/boucheries/boucherie-de-trehuinec/",
 } as const;
 
 export const OPENING_HOURS = [
@@ -44,7 +52,7 @@ export const BUTCHERY_ITEMS = [
   },
   {
     title: "Porc sélectionné",
-    detail: "Pièces et morceaux choisis auprès d'artisans éleveurs partenaires.",
+    detail: "Pièces et morceaux choisis auprès d'artisans éleveurs partenaires (collectif Bouch&Breizh).",
     availability: "À la découpe",
   },
 ] as const;
@@ -52,7 +60,7 @@ export const BUTCHERY_ITEMS = [
 export const CHARCUTERIE_ITEMS = [
   {
     title: "Pâté de campagne breton & boudins",
-    detail: "Spécialités charcutières élaborées dans notre laboratoire.",
+    detail: "Spécialités charcutières élaborées maison dans notre laboratoire.",
     availability: "Fait maison",
   },
   {
